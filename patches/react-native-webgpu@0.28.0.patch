@@ -1,0 +1,98 @@
+diff --git a/cpp/rnwgpu/api/GPU.cpp b/cpp/rnwgpu/api/GPU.cpp
+index cbe8959..640b167 100644
+--- a/cpp/rnwgpu/api/GPU.cpp
++++ b/cpp/rnwgpu/api/GPU.cpp
+@@ -2,6 +2,7 @@
+ 
+ #include <cstdio>
+ #include <memory>
++#include <optional>
+ #include <string>
+ #include <unordered_set>
+ #include <utility>
+@@ -32,13 +33,30 @@ async::AsyncTaskHandle GPU::requestAdapter(
+ #endif
+   aOptions.backendType = kDefaultBackendType;
+ 
++  // "core" is the default. "compatibility" also finds the GPUs that miss a
++  // core limit (textures of 4096 px on a PowerVR GE8320, 4 color attachments
++  // on a Mali-G71). Any other level resolves to null, as in the spec.
++  const std::string featureLevel =
++      options.has_value() ? options.value()->featureLevel.value_or("core")
++                          : "core";
++  const bool isKnownLevel =
++      featureLevel == "core" || featureLevel == "compatibility";
++  aOptions.featureLevel = featureLevel == "compatibility"
++                              ? wgpu::FeatureLevel::Compatibility
++                              : wgpu::FeatureLevel::Core;
++
+   // Per-runtime context: async ops requested on this runtime resolve on this
+   // runtime's own thread (see RuntimeContext).
+   auto context = async::RuntimeContext::getOrCreate(runtime, _instance);
+   return context->postTask(
+-      [this, aOptions,
++      [this, aOptions, isKnownLevel,
+        context](const async::AsyncTaskHandle::ResolveFunction &resolve,
+-                const async::AsyncTaskHandle::RejectFunction &reject) {
++                const async::AsyncTaskHandle::RejectFunction &reject)
++          -> std::optional<wgpu::Future> {
++        if (!isKnownLevel) {
++          resolve([](jsi::Runtime &) { return jsi::Value::null(); });
++          return std::nullopt;
++        }
+         return _instance.RequestAdapter(
+             &aOptions, wgpu::CallbackMode::AllowSpontaneous,
+             [context, resolve, reject](wgpu::RequestAdapterStatus status,
+diff --git a/cpp/rnwgpu/api/descriptors/GPURequestAdapterOptions.h b/cpp/rnwgpu/api/descriptors/GPURequestAdapterOptions.h
+index 8f3113d..a411531 100644
+--- a/cpp/rnwgpu/api/descriptors/GPURequestAdapterOptions.h
++++ b/cpp/rnwgpu/api/descriptors/GPURequestAdapterOptions.h
+@@ -1,6 +1,8 @@
+ #pragma once
+ 
+ #include <memory>
++#include <optional>
++#include <string>
+ 
+ #include "webgpu/webgpu_cpp.h"
+ 
+@@ -12,6 +14,9 @@ namespace jsi = facebook::jsi;
+ namespace rnwgpu {
+ 
+ struct GPURequestAdapterOptions {
++  // A plain string, not an enum: the spec makes an unknown level resolve to
++  // null, where an enum conversion would throw (see GPU::requestAdapter).
++  std::optional<std::string> featureLevel; // "core" | "compatibility"
+   std::optional<wgpu::PowerPreference> powerPreference; // GPUPowerPreference
+   std::optional<bool> forceFallbackAdapter;             // boolean
+ };
+@@ -27,6 +32,12 @@ struct JSIConverter<std::shared_ptr<rnwgpu::GPURequestAdapterOptions>> {
+     auto result = std::make_unique<rnwgpu::GPURequestAdapterOptions>();
+     if (!outOfBounds && arg.isObject()) {
+       auto value = arg.getObject(runtime);
++      if (value.hasProperty(runtime, "featureLevel")) {
++        auto prop = value.getProperty(runtime, "featureLevel");
++        result->featureLevel =
++            JSIConverter<std::optional<std::string>>::fromJSI(runtime, prop,
++                                                              false);
++      }
+       if (value.hasProperty(runtime, "powerPreference")) {
+         auto prop = value.getProperty(runtime, "powerPreference");
+         result->powerPreference =
+diff --git a/src/index.tsx b/src/index.tsx
+index 193e199..e0d70f8 100644
+--- a/src/index.tsx
++++ b/src/index.tsx
+@@ -230,6 +230,12 @@ declare global {
+     ): undefined;
+   }
+ 
++  // In the spec, not in @webgpu/types yet: "core" (the default) or
++  // "compatibility", which also finds the GPUs that miss a core limit.
++  interface GPURequestAdapterOptions {
++    featureLevel?: string;
++  }
++
+   // Non-standard, Dawn-only. Lets callers set Dawn device-stage toggles at
+   // device creation: adapter.requestDevice({ dawnToggles: { ... } }).
+   interface GPUDeviceDescriptor {

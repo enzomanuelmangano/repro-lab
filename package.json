@@ -41,5 +41,8 @@
         ]
       }
     }
+  },
+  "patchedDependencies": {
+    "react-native-webgpu@0.28.0": "patches/react-native-webgpu@0.28.0.patch"
   }
 }

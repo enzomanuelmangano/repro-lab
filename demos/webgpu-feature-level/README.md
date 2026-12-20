@@ -4,7 +4,8 @@
 GPU that misses one WebGPU core limit, both calls resolve to `null` and nothing can be drawn.
 
 **Versions:** `react-native-webgpu` 0.28.0, `react-native-skia` 3.14.0, React Native 0.88.0, Expo 58.0.16.
-**Platform:** Android. The option is ignored on iOS too, but every iPhone has a core adapter.
+**Upstream:** wcandillon/react-native-webgpu#671, fix in wcandillon/react-native-webgpu#672 (branch `fix/webgpu-feature-level` here).
+**Platform:** Android. The option is ignored on iOS too, not tested there.
 
 This is a missing optional feature, not a spec violation: the spec lets an implementation treat
 `"compatibility"` as `"core"`.

@@ -20,8 +20,8 @@
         "react-native-reanimated": "4.7.1",
         "react-native-safe-area-context": "^5.10.1",
         "react-native-screens": "4.30.0",
-        "react-native-skia": "3.10.2",
-        "react-native-webgpu": "0.21.4",
+        "react-native-skia": "3.14.0",
+        "react-native-webgpu": "0.28.0",
         "react-native-worklets": "0.13.0",
       },
       "devDependencies": {
@@ -787,19 +787,9 @@
 
     "react-native-screens": ["react-native-screens@4.30.0", "", { "dependencies": { "react-freeze": "^1.0.0", "warn-once": "^0.1.0" }, "peerDependencies": { "react": "*", "react-native": "*" } }, "sha512-FrZG/Q5gqoDu0SgP4d2Ly0qdio5DR1KdGPEYImhkz7tmrhpML4C39m6RYLGd5TVLHZwcCh8NPvW9rylevjD0uQ=="],
 
-    "react-native-skia": ["react-native-skia@3.10.2", "", { "dependencies": { "canvaskit-wasm": "0.41.1", "react-native-skia-graphite-android": "158.0.0", "react-native-skia-graphite-apple-ios": "158.0.0", "react-native-skia-graphite-apple-macos": "158.0.0", "react-native-skia-graphite-apple-tvos": "158.0.0", "react-native-webgpu-dawn": "158.0.0", "react-reconciler": "0.33.0" }, "peerDependencies": { "react": ">=19.0", "react-native": ">=0.79", "react-native-reanimated": ">=4.0.0", "react-native-worklets": ">=0.7.0" }, "optionalPeers": ["react-native", "react-native-reanimated", "react-native-worklets"], "bin": { "setup-skia-web": "scripts/setup-canvaskit.js" } }, "sha512-hM5uXHC1xgkRpIAk40Ts7/gDY/sDcTpNsPAhiAJj7IMzzj1hNv48ScwRFSat/ZIpdLZSNVqKWCMjc4aVZq75Ig=="],
+    "react-native-skia": ["react-native-skia@3.14.0", "", { "dependencies": { "canvaskit-wasm": "0.41.1", "react-reconciler": "0.33.0" }, "peerDependencies": { "react": ">=19.0", "react-native": ">=0.79", "react-native-reanimated": ">=4.0.0", "react-native-worklets": ">=0.7.0" }, "optionalPeers": ["react-native", "react-native-reanimated", "react-native-worklets"], "bin": { "setup-skia-web": "scripts/setup-canvaskit.js" } }, "sha512-xO+41DQ+3vlZsqJ1IsCkeVt0yH0uNSKB3IPVnZliE2IgHn9pLwOPbf1MsXGx/1eNob2lCp0Hp1J+wEZo/meFWw=="],
 
-    "react-native-skia-graphite-android": ["react-native-skia-graphite-android@158.0.0", "", {}, "sha512-uxGEs8MmTAMpQiOJWOOoSU+Vl8WUWgZ0kii8A/xsThZEZszz8R1aKcpsqX40EcqoA0IjueWYEO9Han21/uKYTg=="],
-
-    "react-native-skia-graphite-apple-ios": ["react-native-skia-graphite-apple-ios@158.0.0", "", {}, "sha512-JvT/yWttlEBu9SomCMHO7olKfWaWlPlpWIdDHqp1h+Z1aMaFvNJSd7SDI4ItgIPYXM7KxcF3cJwBnCgMWYgY6Q=="],
-
-    "react-native-skia-graphite-apple-macos": ["react-native-skia-graphite-apple-macos@158.0.0", "", {}, "sha512-q+9lsV+8TvYZQP41lO1uihpMG938+flJir0HY5a/rw02hsW/dA6mxNcv8Z6fFrpFP3kscJVbI2CTKcH6K/LDAA=="],
-
-    "react-native-skia-graphite-apple-tvos": ["react-native-skia-graphite-apple-tvos@158.0.0", "", {}, "sha512-XPCi7c/xsc10WKog/IITSeIpwvd9cYiqm7qEEFd7uTkZSHOeoD20d+bPZgLI9QYWC7bOyEdfbDTjJcmhJWggBg=="],
-
-    "react-native-webgpu": ["react-native-webgpu@0.21.4", "", { "dependencies": { "react-native-webgpu-dawn": "158.0.0" }, "peerDependencies": { "react": "*", "react-native": ">=0.81.0", "react-native-reanimated": ">=4.2.1", "react-native-worklets": ">=0.7.2" }, "optionalPeers": ["react-native-reanimated", "react-native-worklets"] }, "sha512-SOfTRJ5QUGjzzJpCNNZG0VSHcmTsXSOaftKGrzodUnTTX/JSM032RpiUsvRWC9o5CBs/ShI1A6J9ZGdJKrbIfA=="],
-
-    "react-native-webgpu-dawn": ["react-native-webgpu-dawn@158.0.0", "", {}, "sha512-YCobosg4b012wt8GTUN/7xh7ldgnpluKg00hbdIHTfb2HU6GBUB0ZkKjex9uklrYOYKH5Z0WTwG7M5A6bI1b+A=="],
+    "react-native-webgpu": ["react-native-webgpu@0.28.0", "", { "peerDependencies": { "react": "*", "react-native": ">=0.81.0", "react-native-reanimated": ">=4.2.1", "react-native-worklets": ">=0.7.2" }, "optionalPeers": ["react-native-reanimated", "react-native-worklets"] }, "sha512-4y8gErM1eVaWAL7JeG5brhY2ysnpRTDgbRCH6GRlxRXyslfegrno4OKqWXr+4RldFwOc5Y4THQ8Yd9gG4BXn0A=="],
 
     "react-native-worklets": ["react-native-worklets@0.13.0", "", { "dependencies": { "@babel/generator": "^7.27.1", "@babel/plugin-transform-arrow-functions": "^7.27.1", "@babel/plugin-transform-class-properties": "^7.28.6", "@babel/plugin-transform-classes": "^7.28.6", "@babel/plugin-transform-nullish-coalescing-operator": "^7.28.6", "@babel/plugin-transform-optional-chaining": "^7.28.6", "@babel/plugin-transform-shorthand-properties": "^7.27.1", "@babel/plugin-transform-template-literals": "^7.27.1", "@babel/plugin-transform-unicode-regex": "^7.27.1", "@babel/preset-typescript": "^7.28.5", "@babel/traverse": "^7.27.1", "@babel/types": "^7.27.1", "@jridgewell/remapping": "^2.3.5", "convert-source-map": "^2.0.0", "semver": "^7.7.4", "whatwg-fetch": "^3.6.20" }, "peerDependencies": { "@babel/core": "*", "@react-native/metro-config": "*", "react": "*", "react-native": "0.86 - 0.88" } }, "sha512-1OrhAeAKaZF4XrBa4YbPQbKzNOpjh52HDlId8e6ete1OCHNdAlrQHzG4gznJ225EAj3dgQXHViJvK51M9B52jQ=="],
 

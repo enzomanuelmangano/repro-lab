@@ -8,6 +8,9 @@ React Native 0.88.0, Expo 58.0.16, Reanimated 4.7.1. Reproduces on 3.9.0 and lat
 **Platforms:** iOS (checked on the iPhone 17 simulator, iOS 26.5). Android is expected to behave the same,
 since the cause is in Skia Graphite, but it was not run here.
 
+> **Fixed upstream in 3.11.0** (wcandillon/react-native-skia#4500). repro-lab `main` now runs 3.14.0, where
+> both halves match. To see the bug, install the versions above.
+
 ## Steps
 
 1. `bun install && npx expo run:ios`.

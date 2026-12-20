@@ -10,6 +10,7 @@ import * as screensHeaderItemsMorph from './screens-header-items-morph';
 import * as screensInteractivePopRelease from './screens-interactive-pop-release';
 import * as screensSystemBackButton from './screens-system-back-button';
 import * as skiaAtlasPerspective from './skia-atlas-perspective';
+import * as webgpuFeatureLevel from './webgpu-feature-level';
 import * as webgpuSkiaSharedInstance from './webgpu-skia-shared-instance';
 
 export type Demo = {
@@ -31,4 +32,5 @@ export const demos: Demo[] = [
   alternateIconsMainActivity,
   expoUiSheetNavBar,
   skiaAtlasPerspective,
+  webgpuFeatureLevel,
 ];

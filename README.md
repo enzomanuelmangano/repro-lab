@@ -40,7 +40,8 @@ npx expo run:ios
 | [screens-system-back-button](demos/screens-system-back-button) | react-native-screens 4.30.0 | iOS | [Discussion \#5006](https://github.com/software-mansion/react-native-screens/discussions/5006) | – |
 | [alternate-icons-main-activity](demos/alternate-icons-main-activity) | expo-alternate-app-icons 8.0.0 | Android | [#278](https://github.com/pchalupa/expo-alternate-app-icons/issues/278) | [theeket#1](https://github.com/theeket/expo-alternate-app-icons/pull/1) (into [#267](https://github.com/pchalupa/expo-alternate-app-icons/pull/267)) |
 | [expo-ui-sheet-nav-bar](demos/expo-ui-sheet-nav-bar) | @expo/ui 58.0.21 | Android 15+ | [expo#52080](https://github.com/expo/expo/issues/52080) | [expo#52081](https://github.com/expo/expo/pull/52081) |
+| [webgpu-feature-level](demos/webgpu-feature-level) | react-native-webgpu 0.28.0 | Android | — | — |
 
 ## Versions
 
-Expo SDK 58.0.16 · React Native 0.88.0 · React 19.3.0 · `@react-navigation/native-stack` 7.21.0 · `@expo/ui` 58.0.21 · `react-native-skia` 3.7.2 · `react-native-webgpu` 0.17.0 · `react-native-reanimated` 4.7.1
+Expo SDK 58.0.16 · React Native 0.88.0 · React 19.3.0 · `@react-navigation/native-stack` 7.21.0 · `@expo/ui` 58.0.21 · `react-native-skia` 3.14.0 · `react-native-webgpu` 0.28.0 · `react-native-reanimated` 4.7.1
